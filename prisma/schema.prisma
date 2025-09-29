@@ -1,0 +1,92 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
+// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        Int      @id @default(autoincrement())
+  name      String
+  email     String   @unique
+  password  String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  status    UserStatus @default(ACTIVE) // nuevo campo
+
+  reservations Reservation[]
+  RoomHistory  RoomHistory[]
+
+  passwordResets PasswordReset[]
+}
+
+model Room {
+  id        Int        @id @default(autoincrement())
+  name      String     @unique
+  status    RoomStatus @default(ACTIVE) // nuevo campo
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  reservations Reservation[]
+  RoomHistory  RoomHistory[]
+}
+
+model Reservation {
+  id   Int      @id @default(autoincrement())
+  date DateTime
+  hour Int
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  userId Int
+  roomId Int
+
+  user User @relation(fields: [userId], references: [id])
+  room Room @relation(fields: [roomId], references: [id])
+
+  @@unique([roomId, date, hour])
+}
+
+model RoomHistory {
+  id        Int        @id @default(autoincrement())
+  oldStatus RoomStatus
+  newStatus RoomStatus
+  changedAt DateTime   @default(now())
+
+  roomId Int
+  room   Room @relation(fields: [roomId], references: [id])
+
+  changedBy Int? // opcional: si quieres saber qué usuario cambió el estado
+  user      User? @relation(fields: [changedBy], references: [id])
+}
+
+model PasswordReset {
+  id        Int      @id @default(autoincrement())
+  token     String   @unique
+  userId    Int
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+
+  user      User     @relation(fields: [userId], references: [id])
+}
+
+enum RoomStatus {
+  ACTIVE // disponible para reservas
+  MAINTENANCE // no se puede reservar
+  INACTIVE // deshabilitada permanentemente (opcional)
+}
+
+enum UserStatus {
+  ACTIVE // Trabaja en la empresa
+  INACTIVE // Dejo de trabajar en la empresa
+}
