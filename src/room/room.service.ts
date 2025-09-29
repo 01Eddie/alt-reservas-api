@@ -1,7 +1,7 @@
 import { BadRequestException, Injectable } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateReservationDto } from './dto/createReservation.dto';
-
+import { endOfDay } from "date-fns";
 @Injectable()
 export class RoomService {
     constructor(private prisma: PrismaService) {}
@@ -17,14 +17,19 @@ export class RoomService {
   }
 
   async listReservations(dateFirst: Date, dateEnd: Date) {
+    const lessOneDay = new Date(dateFirst);
+    const resultOneDay = lessOneDay.setDate(lessOneDay.getDate() - 1);
+    const dateFirstModified = new Date(resultOneDay);
+    const dayEnd = endOfDay(dateEnd);
+    
     return this.prisma.reservation.findMany({
       where: {
         date: {
-          gte: dateFirst,
-          lte: dateEnd,
+          gte: dateFirstModified,
+          lte: dayEnd,
         },
       },
-      include: { user: true, room: true },
+      include: { user: { select: { id: true, name: true, email: true }}, room: true },
     });
   }
 
