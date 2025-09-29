@@ -152,9 +152,6 @@ API REST para la gestión de **reservas de salas**, desarrollada con:
     ```
 
 📅 Reservas
-- GET /reservations → Listar reservas (por fecha o rango)
-    ```bash
-    ```
 - POST /api/room/create-reservation → Crear nueva reserva
     ```bash
     POST /api/room/create-reservation HTTP/1.1
