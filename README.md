@@ -150,12 +150,6 @@ API REST para la gestión de **reservas de salas**, desarrollada con:
 
     {"name": string}
     ```
-- PATCH /rooms/:id → Actualizar sala
-    ```bash
-    ```
-- DELETE /rooms/:id → Eliminar sala
-    ```bash
-    ```
 
 📅 Reservas
 - GET /reservations → Listar reservas (por fecha o rango)
