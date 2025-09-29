@@ -1,98 +1,209 @@
-<p align="center">
-  <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
-</p>
+# 📌 alt-reservas-api
 
-[circleci-image]: https://img.shields.io/circleci/build/github/nestjs/nest/master?token=abc123def456
-[circleci-url]: https://circleci.com/gh/nestjs/nest
+API REST para la gestión de **reservas de salas**, desarrollada con:
 
-  <p align="center">A progressive <a href="http://nodejs.org" target="_blank">Node.js</a> framework for building efficient and scalable server-side applications.</p>
-    <p align="center">
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/v/@nestjs/core.svg" alt="NPM Version" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/l/@nestjs/core.svg" alt="Package License" /></a>
-<a href="https://www.npmjs.com/~nestjscore" target="_blank"><img src="https://img.shields.io/npm/dm/@nestjs/common.svg" alt="NPM Downloads" /></a>
-<a href="https://circleci.com/gh/nestjs/nest" target="_blank"><img src="https://img.shields.io/circleci/build/github/nestjs/nest/master" alt="CircleCI" /></a>
-<a href="https://discord.gg/G7Qnnhy" target="_blank"><img src="https://img.shields.io/badge/discord-online-brightgreen.svg" alt="Discord"/></a>
-<a href="https://opencollective.com/nest#backer" target="_blank"><img src="https://opencollective.com/nest/backers/badge.svg" alt="Backers on Open Collective" /></a>
-<a href="https://opencollective.com/nest#sponsor" target="_blank"><img src="https://opencollective.com/nest/sponsors/badge.svg" alt="Sponsors on Open Collective" /></a>
-  <a href="https://paypal.me/kamilmysliwiec" target="_blank"><img src="https://img.shields.io/badge/Donate-PayPal-ff3f59.svg" alt="Donate us"/></a>
-    <a href="https://opencollective.com/nest#sponsor"  target="_blank"><img src="https://img.shields.io/badge/Support%20us-Open%20Collective-41B883.svg" alt="Support us"></a>
-  <a href="https://twitter.com/nestframework" target="_blank"><img src="https://img.shields.io/twitter/follow/nestframework.svg?style=social&label=Follow" alt="Follow us on Twitter"></a>
-</p>
-  <!--[![Backers on Open Collective](https://opencollective.com/nest/backers/badge.svg)](https://opencollective.com/nest#backer)
-  [![Sponsors on Open Collective](https://opencollective.com/nest/sponsors/badge.svg)](https://opencollective.com/nest#sponsor)-->
+- **Node.js v24.1.0**
+- **NestJS**
+- **Prisma ORM**
+- **PostgreSQL**
+- **JWT (autenticación)**
+- **Nodemailer (notificaciones por correo)**
 
-## Description
+---
 
-[Nest](https://github.com/nestjs/nest) framework TypeScript starter repository.
+## 🚀 Requisitos previos
 
-## Project setup
+- [Node.js **v24.1.0**](https://nodejs.org/en/download/current)  
+- [npm](https://www.npmjs.com/) o [yarn](https://yarnpkg.com/)  
+- **PostgreSQL** instalado y corriendo  
 
-```bash
-$ npm install
-```
+---
 
-## Compile and run the project
+## ⚙️ Instalación
 
-```bash
-# development
-$ npm run start
+1. Clonar el repositorio:
+   ```bash
+   git clone https://github.com/tu-org/alt-reservas-api.git
+   cd alt-reservas-api
+    ```
+2.	Instalar dependencias:
+    ```bash
+    npm install
+    ```
+3.	Crear un archivo **.env** en la raíz del proyecto con las siguientes variables globales:
+    ```bash
+    # 🗄️ Base de datos
+    DATABASE_URL="postgresql://{{usuario}}:{{password}}@localhost:{{PORT}}/altimea"
 
-# watch mode
-$ npm run start:dev
+    # 🌐 Ruta de Frontend
+    FRONTEND_URL={{RUTA_FRONTEND}}
+    
+    # 🔑 JWT
+    JWT_SECRET={{JWT_SECRET}}
+    
+    # 📧 Correo
+    MAIL_USER={{MAIL}}
+    MAIL_PASS={{CODE_DEFINE_MAIL}}```
 
-# production mode
-$ npm run start:prod
-```
 
-## Run tests
+---
 
-```bash
-# unit tests
-$ npm run test
+## ▶️ Ejecución
 
-# e2e tests
-$ npm run test:e2e
+- Modo desarrollo
+    ```bash
+    npm run start:dev
+    ```
+- Modo producción
+    ```bash
+    npm run build
+    npm run start:prod
+    ```
+- Ejecutar tests
+    ```bash
+    npm run test
+    ```
 
-# test coverage
-$ npm run test:cov
-```
 
-## Deployment
+---
 
-When you're ready to deploy your NestJS application to production, there are some key steps you can take to ensure it runs as efficiently as possible. Check out the [deployment documentation](https://docs.nestjs.com/deployment) for more information.
+## 📚 Endpoints principales a probar
+🔐 Autenticación
+- POST /api/auth/register → Registro de usuario
+    ```bash
+    POST /api/auth/register HTTP/1.1
+    Host: {{HOST}}
+    Content-Type: application/json
+    Content-Length: 88
 
-If you are looking for a cloud-based platform to deploy your NestJS application, check out [Mau](https://mau.nestjs.com), our official platform for deploying NestJS applications on AWS. Mau makes deployment straightforward and fast, requiring just a few simple steps:
+    {
+    "name": string,
+    "email": string,
+    "password": string
+    }
+    ```
+- POST /api/auth/login → Login de usuario
+    ```bash
+    POST /api/auth/login HTTP/1.1
+    Host: {{HOST}}
+    Content-Type: application/json
+    Content-Length: 57
 
-```bash
-$ npm install -g @nestjs/mau
-$ mau deploy
-```
+    {
+    "email": string,
+    "password": string
+    }
+    ```
+- POST /api/auth/forgot-password → Recuperar contraseña
+    ```bash
+    POST /api/auth/forgot-password HTTP/1.1
+    Host: {{HOST}}
+    Content-Type: application/json
+    Content-Length: 41
 
-With Mau, you can deploy your application in just a few clicks, allowing you to focus on building features rather than managing infrastructure.
+    {
+    "email": string
+    }
+    ```
+  
+- POST /auth/reset-password → Resetear contraseña con token
+    ```bash
+    POST /api/auth/reset-password HTTP/1.1
+    Host: {{HOST}}
+    Content-Type: application/json
+    Content-Length: 62
 
-## Resources
+    {
+    "token": string,
+    "newPassword": string
+    }
+    ```
 
-Check out a few resources that may come in handy when working with NestJS:
+- GET /api/auth/me → Obtener usuario por 
+    ```bash
+    GET /api/auth/me HTTP/1.1
+    Host: {{HOST}}
+    Authorization: Bearer {{TOKEN}}
+    ```
 
-- Visit the [NestJS Documentation](https://docs.nestjs.com) to learn more about the framework.
-- For questions and support, please visit our [Discord channel](https://discord.gg/G7Qnnhy).
-- To dive deeper and get more hands-on experience, check out our official video [courses](https://courses.nestjs.com/).
-- Deploy your application to AWS with the help of [NestJS Mau](https://mau.nestjs.com) in just a few clicks.
-- Visualize your application graph and interact with the NestJS application in real-time using [NestJS Devtools](https://devtools.nestjs.com).
-- Need help with your project (part-time to full-time)? Check out our official [enterprise support](https://enterprise.nestjs.com).
-- To stay in the loop and get updates, follow us on [X](https://x.com/nestframework) and [LinkedIn](https://linkedin.com/company/nestjs).
-- Looking for a job, or have a job to offer? Check out our official [Jobs board](https://jobs.nestjs.com).
+👤 Usuarios
+- GET /users → Listar usuarios
+    ```bash
+    GET /api/users HTTP/1.1
+    Host: {{HOST}}
+    Authorization: Bearer {{TOKEN}}
+    ```
+🏢 Salas
+- GET /rooms → Listar salas
+    ```bash
+    GET /api/room/list-rooms HTTP/1.1
+    Host: {{HOST}}
+    Authorization: Bearer {{TOKEN}}
+    ```
+- POST /rooms → Crear sala
+    ```bash
+    POST /api/room/create-room HTTP/1.1
+    Host: {{HOST}}
+    Content-Type: application/json
+    Authorization: Bearer {{TOKEN}}
+    Content-Length: 18
 
-## Support
+    {"name": string}
+    ```
+- PATCH /rooms/:id → Actualizar sala
+    ```bash
+    ```
+- DELETE /rooms/:id → Eliminar sala
+    ```bash
+    ```
 
-Nest is an MIT-licensed open source project. It can grow thanks to the sponsors and support by the amazing backers. If you'd like to join them, please [read more here](https://docs.nestjs.com/support).
+📅 Reservas
+- GET /reservations → Listar reservas (por fecha o rango)
+    ```bash
+    ```
+- POST /api/room/create-reservation → Crear nueva reserva
+    ```bash
+    POST /api/room/create-reservation HTTP/1.1
+    Host: {{HOST}}
+    Content-Type: application/json
+    Authorization: Bearer {{TOKEN}}
+    Content-Length: 59
 
-## Stay in touch
+    {"userId": number, "roomId": number, "date": DATE(yyyy-mm-dd), "hour": number}
+    ```
+- GET /api/room/list-reservations?date-first={{yyyy-mm-dd}}&date-end={{yyyy-mm-dd}} → Listar Reservas de Salas
+    ```bash
+    GET /api/room/list-reservations?date-first=2025-9-29&date-end=2025-10-5 HTTP/1.1
+    Host: {{HOST}}
+    Authorization: Bearer {{TOKEN}}
+    ```
+- GET /api/room/available-room?date={{yyyy-mm-dd}}&hour={{number}} → Sala Disponible en cierta Hora
+    ```bash
+    GET /api/room/available-room?date=2025-09-30&hour=10 HTTP/1.1
+    Host: {{HOST}}
+    Authorization: Bearer {{TOKEN}}
+    ```
 
-- Author - [Kamil Myśliwiec](https://twitter.com/kammysliwiec)
-- Website - [https://nestjs.com](https://nestjs.com/)
-- Twitter - [@nestframework](https://twitter.com/nestframework)
 
-## License
+---
 
-Nest is [MIT licensed](https://github.com/nestjs/nest/blob/master/LICENSE).
+## 🛠️ Prisma ORM con PostgreSQL
+Este proyecto usa Prisma ORM como capa de acceso a la base de datos.
+
+- Inicializar Prisma
+    ```bash
+    npx prisma init    
+    ```
+    Esto genera un directorio prisma/ con el archivo schema.prisma.
+- Generar cliente Prisma
+    ```bash
+    npx prisma generate   
+    ```
+- Crear y aplicar migraciones
+    ```bash
+    npx prisma migrate dev --name init   
+    ```
+- Ver la base de datos en navegador
+    ```bash
+    npx prisma studio   
+    ```
