@@ -4,7 +4,7 @@ import { RegisterDto } from './dto/register.dto';
 import { LoginDto } from './dto/login.dto';
 import { GetUser } from './get-user.decorator';
 import { AuthGuard } from '@nestjs/passport';
-import { MailerService } from 'src/mailer/mailer.service';
+// import { MailerService } from 'src/mailer/mailer.service';
 
 @Controller('auth')
 export class AuthController {
